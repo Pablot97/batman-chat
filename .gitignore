@@ -1,0 +1,13 @@
+# Dependencias de Node.js
+node_modules/
+
+# Variables de entorno y claves secretas
+.env
+
+# Archivos generados por las pruebas
+coverage/
+
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db
+.vercel

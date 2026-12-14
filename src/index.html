@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Conversá con Batman mediante inteligencia artificial.">
+    <title>Batman Chat | Gotham City</title>
+
+    <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+
+    <header class="header">
+        <a href="/home" class="logo" data-link>
+            BATMAN <span>CHAT</span>
+        </a>
+
+        <nav class="navigation">
+            <a href="/home" data-link>Inicio</a>
+            <a href="/chat" data-link>Chat</a>
+            <a href="/about" data-link>Acerca de</a>
+        </nav>
+    </header>
+
+    <main id="app">
+
+        <!-- Vista Home -->
+        <section id="home-view" class="view">
+            <div class="hero">
+                <p class="subtitle">GOTHAM CITY</p>
+                <h1>HABLÁ CON EL <span>CABALLERO OSCURO</span></h1>
+                <p class="description">
+                    La noche esconde secretos. Batman está preparado
+                    para responder tus preguntas.
+                </p>
+                <a href="/chat" class="button" data-link>
+                    COMENZAR CONVERSACIÓN
+                </a>
+            </div>
+        </section>
+
+        <!-- Vista Chat -->
+        <section id="chat-view" class="view" hidden>
+            <div class="chat-container">
+
+                <div class="chat-header">
+                    <h1>BATMAN</h1>
+                    <p>Conectado desde Gotham City</p>
+                </div>
+
+                <div
+                    id="messages"
+                    class="messages"
+                    aria-live="polite"
+                    aria-label="Historial de conversación"
+                >
+                    <div class="message batman-message">
+                        <p>
+                            Soy Batman. Decime qué necesitás saber.
+                        </p>
+                    </div>
+                </div>
+
+                <p id="chat-status" class="chat-status" aria-live="polite"></p>
+
+                <form id="chat-form" class="chat-form">
+                    <label for="message-input" class="sr-only">
+                        Escribí tu mensaje
+                    </label>
+
+                    <input
+                        type="text"
+                        id="message-input"
+                        placeholder="Escribí tu mensaje..."
+                        autocomplete="off"
+                        required
+                    >
+
+                    <button type="submit" id="send-button">
+                        ENVIAR
+                    </button>
+                </form>
+
+            </div>
+        </section>
+
+        <!-- Vista About -->
+        <section id="about-view" class="view" hidden>
+            <div class="about-container">
+                <p class="subtitle">EL CABALLERO OSCURO</p>
+                <h1>¿QUIÉN ES BATMAN?</h1>
+
+                <p>
+                    Batman es el protector de Gotham City.
+                    Un detective brillante que utiliza su inteligencia,
+                    estrategia y tecnología para combatir el crimen.
+                </p>
+
+                <p>
+                    Detrás de la máscara se encuentra Bruce Wayne,
+                    un hombre decidido a defender su ciudad.
+                </p>
+
+                <a href="/chat" class="button" data-link>
+                    HABLAR CON BATMAN
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <p>BATMAN CHAT - PROYECTO INTEGRADOR 3</p>
+    </footer>
+
+    <script type="module" src="./app.js"></script>
+
+</body>
+</html>
