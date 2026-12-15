@@ -631,13 +631,13 @@ body {
     }
 
     .logo {
-        font-size: 18px;
+        font-size: 20px;
         letter-spacing: 2px;
     }
 
     .header-bat {
-        top: 8px;
-        width: 50px;
+        top: 30px;
+        width: 75px;
     }
 
     .navigation {
