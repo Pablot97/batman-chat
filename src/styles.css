@@ -862,3 +862,35 @@ nav a:active {
         drop-shadow(0 0 9px #ffd43b);
     transform: scale(1.15);
 }
+
+/* AJUSTES PARA CELULARES */
+@media (max-width: 600px) {
+
+    .header {
+        padding-top: 55px;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .header-bat {
+        top: 8px;
+        width: 35px;
+    }
+
+    .logo {
+        position: relative;
+        z-index: 6;
+    }
+
+    .navigation {
+        position: relative;
+        z-index: 6;
+    }
+}
+
+/* AJUSTE DEL LOGO PARA CELULARES */
+@media (max-width: 600px) {
+    .logo {
+        font-size: 18px;
+    }
+}
