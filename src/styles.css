@@ -1,9 +1,11 @@
 
 /* =========================================
-   BATMAN CHAT - ESTILOS GENERALES
+   BATMAN CHAT - DISEÑO COMPLETO
 ========================================= */
 
-/* 1. CONFIGURACIÓN GENERAL */
+/* =========================================
+   1. CONFIGURACIÓN GENERAL
+========================================= */
 
 * {
     margin: 0;
@@ -41,17 +43,19 @@ body {
 .header {
     position: relative;
     width: 100%;
-    min-height: 78px;
+    min-height: 80px;
     padding: 20px 6%;
+
     display: flex;
     justify-content: space-between;
     align-items: center;
+
     background: var(--color-header);
     border-bottom: 1px solid var(--color-border);
     z-index: 2;
 }
 
-/* Logo BATMAN CHAT */
+/* Logo BATMAN CHAT a la izquierda */
 
 .logo {
     position: relative;
@@ -67,25 +71,29 @@ body {
     color: var(--color-yellow);
 }
 
-/* Murciélago central del encabezado */
+/* Murciélago centrado */
 
 .header-bat {
     position: absolute;
     left: 50%;
     top: 50%;
     transform: translate(-50%, -50%);
+
     width: 100px;
+
     display: flex;
     justify-content: center;
     align-items: center;
+
     cursor: pointer;
-    z-index: 9;
+    z-index: 5;
 }
 
 .header-bat img {
     display: block;
     width: 100%;
     height: auto;
+
     transition: filter 0.3s ease, transform 0.3s ease;
 }
 
@@ -95,10 +103,11 @@ body {
     filter:
         drop-shadow(0 0 5px #ffd43b)
         drop-shadow(0 0 9px #ffd43b);
+
     transform: scale(1.15);
 }
 
-/* Navegación */
+/* Menú a la derecha */
 
 .navigation {
     position: relative;
@@ -113,6 +122,7 @@ body {
     color: var(--color-gray);
     text-decoration: none;
     font-size: 0.95rem;
+
     transition:
         color 0.3s ease,
         transform 0.3s ease,
@@ -151,17 +161,19 @@ body {
 }
 
 /* =========================================
-   4. PANTALLA PRINCIPAL (HOME)
+   4. PANTALLA PRINCIPAL
 ========================================= */
 
 .hero {
     max-width: 900px;
     min-height: 70vh;
     margin: 0 auto;
+
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
+
     text-align: center;
     gap: 28px;
 }
@@ -196,22 +208,29 @@ body {
 }
 
 /* =========================================
-   5. BOTONES GENERALES
+   5. BOTÓN PRINCIPAL
 ========================================= */
 
 .button {
     display: inline-block;
     padding: 17px 30px;
+
     border: none;
     border-radius: 5px;
+
     background: var(--color-yellow);
     color: #111111;
+
     font-size: 0.9rem;
     font-weight: 900;
     text-decoration: none;
     letter-spacing: 0.5px;
+
     cursor: pointer;
-    transition: background 0.3s ease, transform 0.3s ease;
+
+    transition:
+        background 0.3s ease,
+        transform 0.3s ease;
 }
 
 .button:hover {
@@ -232,11 +251,15 @@ body {
     max-width: 850px;
     min-height: 550px;
     margin: 0 auto;
+
     display: flex;
     flex-direction: column;
+
     overflow: hidden;
+
     border: 1px solid var(--color-border);
     border-radius: 10px;
+
     background: #151923;
 }
 
@@ -244,8 +267,10 @@ body {
 
 .chat-header {
     padding: 25px;
+
     border-bottom: 1px solid var(--color-border);
     background: #1b202b;
+
     text-align: center;
 }
 
@@ -269,9 +294,11 @@ body {
     min-height: 300px;
     max-height: 450px;
     padding: 25px;
+
     display: flex;
     flex-direction: column;
     gap: 18px;
+
     overflow-y: auto;
 }
 
@@ -329,6 +356,7 @@ body {
     padding: 20px;
     display: flex;
     gap: 12px;
+
     border-top: 1px solid var(--color-border);
     background: #11151e;
 }
@@ -336,12 +364,16 @@ body {
 .chat-form input {
     min-width: 0;
     flex: 1;
+
     padding: 15px 18px;
+
     border: 1px solid #3b4250;
     border-radius: 5px;
     outline: none;
+
     background: #090d14;
     color: var(--color-white);
+
     font-size: 1rem;
 }
 
@@ -365,23 +397,32 @@ body {
     min-width: 75px;
     height: 48px;
     padding: 5px;
+
     display: flex;
     justify-content: center;
     align-items: center;
+
     background: transparent;
     border: none;
     border-radius: 8px;
     box-shadow: none;
+
     cursor: pointer;
+
     transition: transform 0.3s ease;
 }
+
+/* Imagen del murciélago */
 
 .chat-form button img {
     display: block;
     width: 65px;
     height: auto;
+
     filter: drop-shadow(0 0 5px rgba(255, 212, 59, 0.7));
 }
+
+/* Efecto al pasar el mouse */
 
 .chat-form button:hover {
     background: transparent;
@@ -389,9 +430,13 @@ body {
     transform: scale(1.12);
 }
 
+/* Efecto al presionar */
+
 .chat-form button:active {
     transform: scale(1.12);
 }
+
+/* Estado deshabilitado */
 
 .chat-form button:disabled {
     opacity: 0.8;
@@ -408,10 +453,12 @@ body {
     max-width: 800px;
     min-height: 65vh;
     margin: 0 auto;
+
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
+
     gap: 28px;
     text-align: center;
 }
@@ -433,12 +480,15 @@ body {
 .footer {
     position: relative;
     padding: 25px;
+
     border-top: 1px solid var(--color-border);
     background: var(--color-header);
+
     color: var(--color-gray);
     font-size: 0.75rem;
     text-align: center;
     letter-spacing: 1px;
+
     z-index: 2;
 }
 
@@ -452,6 +502,7 @@ body {
     height: 1px;
     padding: 0;
     margin: -1px;
+
     overflow: hidden;
     clip: rect(0, 0, 0, 0);
     white-space: nowrap;
@@ -489,6 +540,7 @@ body {
     left: -12%;
     display: block;
     opacity: 0.8;
+
     animation-name: bat-fly;
     animation-timing-function: linear;
     animation-iteration-count: infinite;
@@ -547,6 +599,7 @@ body {
 ========================================= */
 
 @media (max-width: 900px) {
+
     .view {
         padding: 35px 4%;
     }
@@ -562,20 +615,19 @@ body {
 
 @media (max-width: 600px) {
 
-    /* Encabezado */
+    /* Encabezado centrado */
 
     .header {
-    width: 100%;
-    padding: 55px 15px 20px;
+        min-height: 110px;
+        padding: 65px 15px 18px;
 
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
 
-    gap: 15px;
-    text-align: center;
-}
+        gap: 15px;
+        text-align: center;
     }
 
     .logo {
@@ -589,18 +641,18 @@ body {
     }
 
     .navigation {
-    width: 100%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 15px;
-}
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 15px;
+    }
 
     .navigation a {
         font-size: 0.8rem;
     }
 
-    /* Contenido */
+    /* Contenido principal */
 
     .view {
         padding: 25px 15px;
@@ -667,8 +719,13 @@ body {
     }
 
     .chat-form button {
-        padding: 12px 15px;
-        font-size: 0.8rem;
+        width: 75px;
+        min-width: 75px;
+        height: 48px;
+    }
+
+    .chat-form button img {
+        width: 55px;
     }
 
     /* Acerca de */
@@ -720,17 +777,20 @@ body {
     }
 
     .navigation {
-        gap: 15px;
+        gap: 12px;
+    }
+
+    .navigation a {
+        font-size: 0.75rem;
     }
 
     .chat-form button {
         padding: 11px;
-        font-size: 0.75rem;
     }
 }
 
 /* =========================================
-   16. MOVIMIENTO REDUCIDO
+   16. ACCESIBILIDAD: MOVIMIENTO REDUCIDO
 ========================================= */
 
 @media (prefers-reduced-motion: reduce) {
