@@ -11,37 +11,79 @@
 </head>
 <body>
 
-    <header class="header">
-        <a href="/home" class="logo" data-link>
-            BATMAN <span>CHAT</span>
-        </a>
 
-        <nav class="navigation">
-            <a href="/home" data-link>Inicio</a>
-            <a href="/chat" data-link>Chat</a>
-            <a href="/about" data-link>Acerca de</a>
-        </nav>
-    </header>
+<!-- Murciélagos animados de fondo -->
+<div class="bat-layer" aria-hidden="true">
+
+    <span class="bat bat-1"><img src="./murcielago.png" alt=""></span>
+    <span class="bat bat-2"><img src="./murcielago.png" alt=""></span>
+    <span class="bat bat-3"><img src="./murcielago.png" alt=""></span>
+    <span class="bat bat-4"><img src="./murcielago.png" alt=""></span>
+    <span class="bat bat-5"><img src="./murcielago.png" alt=""></span>
+    <span class="bat bat-6"><img src="./murcielago.png" alt=""></span>
+    <span class="bat bat-7"><img src="./murcielago.png" alt=""></span>
+    <span class="bat bat-8"><img src="./murcielago.png" alt=""></span>
+    <span class="bat bat-9"><img src="./murcielago.png" alt=""></span>
+    <span class="bat bat-10"><img src="./murcielago.png" alt=""></span>
+    <span class="bat bat-11"><img src="./murcielago.png" alt=""></span>
+    <span class="bat bat-12"><img src="./murcielago.png" alt=""></span>
+    <span class="bat bat-13"><img src="./murcielago.png" alt=""></span>
+    <span class="bat bat-14"><img src="./murcielago.png" alt=""></span>
+    <span class="bat bat-15"><img src="./murcielago.png" alt=""></span>
+
+</div>
+
+
+    <!-- Encabezado -->
+    <header class="header">
+
+    <a href="/home" class="logo" data-link>
+        BATMAN <span>CHAT</span>
+    </a>
+
+    <!-- Murciélago central del encabezado -->
+    <div class="header-bat">
+        <img src="./murcielago.png" alt="Murciélago">
+    </div>
+
+    <nav class="navigation">
+        <a href="/home" data-link>Inicio</a>
+        <a href="/chat" data-link>Chat</a>
+        <a href="/about" data-link>Acerca de</a>
+    </nav>
+
+</header>
 
     <main id="app">
 
         <!-- Vista Home -->
         <section id="home-view" class="view">
+
             <div class="hero">
+
                 <p class="subtitle">GOTHAM CITY</p>
-                <h1>HABLÁ CON EL <span>CABALLERO OSCURO</span></h1>
+
+                <h1>
+                    HABLÁ CON EL
+                    <span>CABALLERO OSCURO</span>
+                </h1>
+
                 <p class="description">
                     La noche esconde secretos. Batman está preparado
                     para responder tus preguntas.
                 </p>
+
                 <a href="/chat" class="button" data-link>
                     COMENZAR CONVERSACIÓN
                 </a>
+
             </div>
+
         </section>
 
         <!-- Vista Chat -->
         <section id="chat-view" class="view" hidden>
+
             <div class="chat-container">
 
                 <div class="chat-header">
@@ -62,9 +104,14 @@
                     </div>
                 </div>
 
-                <p id="chat-status" class="chat-status" aria-live="polite"></p>
+                <p
+                    id="chat-status"
+                    class="chat-status"
+                    aria-live="polite"
+                ></p>
 
                 <form id="chat-form" class="chat-form">
+
                     <label for="message-input" class="sr-only">
                         Escribí tu mensaje
                     </label>
@@ -77,18 +124,25 @@
                         required
                     >
 
-                    <button type="submit" id="send-button">
-                        ENVIAR
-                    </button>
+                    
+                        <button type="submit" id="send-button" aria-label="Enviar mensaje">
+                         <img src="./murcielago.png" alt="">
+                        </button>
+
+
                 </form>
 
             </div>
+
         </section>
 
         <!-- Vista About -->
         <section id="about-view" class="view" hidden>
+
             <div class="about-container">
+
                 <p class="subtitle">EL CABALLERO OSCURO</p>
+
                 <h1>¿QUIÉN ES BATMAN?</h1>
 
                 <p>
@@ -105,11 +159,14 @@
                 <a href="/chat" class="button" data-link>
                     HABLAR CON BATMAN
                 </a>
+
             </div>
+
         </section>
 
     </main>
 
+    <!-- Pie de página -->
     <footer class="footer">
         <p>BATMAN CHAT - PROYECTO INTEGRADOR 3</p>
     </footer>
