@@ -108,11 +108,18 @@ Las pruebas verifican funciones auxiliares y el comportamiento de la navegación
 
 ## 🌐 Demo
 
-Próximamente: agregar aquí la URL pública del proyecto desplegado en Vercel.
+https://batman-chat-77sg.vercel.app/
 
 ## 📸 Capturas de pantalla
 
-Próximamente: agregar capturas de las diferentes vistas de la aplicación.
+### Página de inicio
+![Página de inicio](capturas/inicio.png)
+
+### Chat con Batman
+![Chat con Batman](capturas/chat.png)
+
+### Página Acerca de
+![Página Acerca de](capturas/acerca-de.png)
 
 ## 🤖 Uso de inteligencia artificial
 
