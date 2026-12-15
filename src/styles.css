@@ -891,6 +891,6 @@ nav a:active {
 /* AJUSTE DEL LOGO PARA CELULARES */
 @media (max-width: 600px) {
     .logo {
-        font-size: 18px;
+        font-size: 68px;
     }
 }
