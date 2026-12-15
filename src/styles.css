@@ -1,9 +1,9 @@
 
 /* =========================================
-   BATMAN CHAT - DISEÑO ORIGINAL
+   BATMAN CHAT - ESTILOS GENERALES
 ========================================= */
 
-/* CONFIGURACIÓN GENERAL */
+/* 1. CONFIGURACIÓN GENERAL */
 
 * {
     margin: 0;
@@ -26,90 +26,123 @@ html {
 
 body {
     min-height: 100vh;
-
     display: flex;
     flex-direction: column;
-
     background: var(--color-background);
-
     color: var(--color-white);
-
     font-family: Arial, Helvetica, sans-serif;
-
     overflow-x: hidden;
 }
 
 /* =========================================
-   ENCABEZADO
+   2. ENCABEZADO
 ========================================= */
 
 .header {
+    position: relative;
     width: 100%;
     min-height: 78px;
-
     padding: 20px 6%;
-
     display: flex;
     justify-content: space-between;
     align-items: center;
-
     background: var(--color-header);
-
     border-bottom: 1px solid var(--color-border);
+    z-index: 2;
 }
 
-/* Nombre BATMAN CHAT */
+/* Logo BATMAN CHAT */
 
 .logo {
+    position: relative;
     color: var(--color-white);
-
     font-size: 1.6rem;
     font-weight: 500;
-
     letter-spacing: 3px;
-
     text-decoration: none;
+    z-index: 6;
 }
 
 .logo span {
     color: var(--color-yellow);
 }
 
+/* Murciélago central del encabezado */
+
+.header-bat {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 100px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    z-index: 9;
+}
+
+.header-bat img {
+    display: block;
+    width: 100%;
+    height: auto;
+    transition: filter 0.3s ease, transform 0.3s ease;
+}
+
+/* Resplandor amarillo al pasar el mouse */
+
+.header-bat:hover img {
+    filter:
+        drop-shadow(0 0 5px #ffd43b)
+        drop-shadow(0 0 9px #ffd43b);
+    transform: scale(1.15);
+}
+
 /* Navegación */
 
 .navigation {
+    position: relative;
     display: flex;
     align-items: center;
     gap: 25px;
+    z-index: 6;
 }
 
 .navigation a {
+    display: inline-block;
     color: var(--color-gray);
-
     text-decoration: none;
-
     font-size: 0.95rem;
-
-    transition: color 0.3s ease;
+    transition:
+        color 0.3s ease,
+        transform 0.3s ease,
+        text-shadow 0.3s ease;
 }
 
 .navigation a:hover {
-    color: var(--color-yellow);
+    color: #ffd43b;
+    transform: translateY(-3px);
+    text-shadow: 0 0 10px rgba(255, 212, 59, 0.8);
+}
+
+.navigation a:active {
+    transform: translateY(1px) scale(0.96);
 }
 
 /* =========================================
-   CONTENIDO PRINCIPAL
+   3. CONTENIDO PRINCIPAL
 ========================================= */
 
 #app {
+    position: relative;
     width: 100%;
     flex: 1;
+    z-index: 2;
 }
 
 .view {
     width: 100%;
     min-height: 70vh;
-
     padding: 50px 6%;
 }
 
@@ -118,134 +151,92 @@ body {
 }
 
 /* =========================================
-   PANTALLA HOME
+   4. PANTALLA PRINCIPAL (HOME)
 ========================================= */
 
 .hero {
     max-width: 900px;
-
     min-height: 70vh;
-
     margin: 0 auto;
-
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-
     text-align: center;
-
     gap: 28px;
 }
 
 .subtitle {
     color: var(--color-yellow);
-
     font-size: 0.85rem;
     font-weight: bold;
-
     letter-spacing: 6px;
-
     text-transform: uppercase;
 }
 
 .hero h1,
 .about-container h1 {
     color: var(--color-white);
-
     font-size: clamp(2.5rem, 7vw, 5rem);
-
     line-height: 1.15;
-
     font-weight: 900;
-
     letter-spacing: 2px;
 }
 
 .hero h1 span {
     display: block;
-
     color: var(--color-yellow);
 }
 
 .description {
     max-width: 650px;
-
     color: var(--color-gray);
-
     font-size: 1.1rem;
-
     line-height: 1.8;
 }
 
 /* =========================================
-   BOTONES
+   5. BOTONES GENERALES
 ========================================= */
 
-.button,
-.chat-form button {
+.button {
     display: inline-block;
-
     padding: 17px 30px;
-
     border: none;
     border-radius: 5px;
-
     background: var(--color-yellow);
-
     color: #111111;
-
     font-size: 0.9rem;
     font-weight: 900;
-
     text-decoration: none;
-
     letter-spacing: 0.5px;
-
     cursor: pointer;
-
-    transition: background 0.3s ease,
-                transform 0.3s ease;
+    transition: background 0.3s ease, transform 0.3s ease;
 }
 
-.button:hover,
-.chat-form button:hover {
+.button:hover {
     background: #ffda36;
-
     transform: translateY(-3px);
 }
 
-.button:active,
-.chat-form button:active {
+.button:active {
     transform: scale(0.97);
 }
 
-.chat-form button:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-    transform: none;
-}
-
 /* =========================================
-   PANTALLA CHAT
+   6. PANTALLA CHAT
 ========================================= */
 
 .chat-container {
     width: 100%;
     max-width: 850px;
-
     min-height: 550px;
-
     margin: 0 auto;
-
     display: flex;
     flex-direction: column;
-
     overflow: hidden;
-
     border: 1px solid var(--color-border);
     border-radius: 10px;
-
     background: #151923;
 }
 
@@ -253,28 +244,21 @@ body {
 
 .chat-header {
     padding: 25px;
-
     border-bottom: 1px solid var(--color-border);
-
     background: #1b202b;
-
     text-align: center;
 }
 
 .chat-header h1 {
     color: var(--color-yellow);
-
     font-size: 1.7rem;
     font-weight: 900;
-
     letter-spacing: 2px;
 }
 
 .chat-header p {
     margin-top: 10px;
-
     color: var(--color-gray);
-
     font-size: 0.85rem;
 }
 
@@ -282,29 +266,20 @@ body {
 
 .messages {
     flex: 1;
-
     min-height: 300px;
     max-height: 450px;
-
     padding: 25px;
-
     display: flex;
     flex-direction: column;
-
     gap: 18px;
-
     overflow-y: auto;
 }
 
 .message {
     max-width: 85%;
-
     padding: 15px 20px;
-
     border-radius: 10px;
-
     line-height: 1.6;
-
     overflow-wrap: anywhere;
 }
 
@@ -312,11 +287,8 @@ body {
 
 .batman-message {
     align-self: flex-start;
-
     background: #252c39;
-
     color: var(--color-white);
-
     border-left: 3px solid var(--color-yellow);
 }
 
@@ -324,9 +296,7 @@ body {
 
 .user-message {
     align-self: flex-end;
-
     background: var(--color-yellow);
-
     color: #111111;
 }
 
@@ -334,47 +304,44 @@ body {
 
 .chat-status {
     min-height: 25px;
-
     padding: 5px 20px;
-
     color: var(--color-gray);
-
     font-size: 0.85rem;
-
     text-align: center;
 }
 
+.chat-status.loading {
+    color: var(--color-yellow);
+    font-style: italic;
+    animation: pulse 1.2s infinite;
+}
+
+.chat-status.error {
+    color: #ff5b70;
+    font-weight: bold;
+}
+
 /* =========================================
-   FORMULARIO DEL CHAT
+   7. FORMULARIO DEL CHAT
 ========================================= */
 
 .chat-form {
     padding: 20px;
-
     display: flex;
-
     gap: 12px;
-
     border-top: 1px solid var(--color-border);
-
     background: #11151e;
 }
 
 .chat-form input {
     min-width: 0;
     flex: 1;
-
     padding: 15px 18px;
-
     border: 1px solid #3b4250;
     border-radius: 5px;
-
     outline: none;
-
     background: #090d14;
-
     color: var(--color-white);
-
     font-size: 1rem;
 }
 
@@ -391,43 +358,61 @@ body {
     cursor: not-allowed;
 }
 
-/* Accesibilidad */
+/* Botón ENVIAR con forma de murciélago */
 
-.sr-only {
-    position: absolute;
+.chat-form button {
+    width: 75px;
+    min-width: 75px;
+    height: 48px;
+    padding: 5px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: transparent;
+    border: none;
+    border-radius: 8px;
+    box-shadow: none;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
 
-    width: 1px;
-    height: 1px;
+.chat-form button img {
+    display: block;
+    width: 65px;
+    height: auto;
+    filter: drop-shadow(0 0 5px rgba(255, 212, 59, 0.7));
+}
 
-    padding: 0;
-    margin: -1px;
+.chat-form button:hover {
+    background: transparent;
+    box-shadow: none;
+    transform: scale(1.12);
+}
 
-    overflow: hidden;
+.chat-form button:active {
+    transform: scale(1.12);
+}
 
-    clip: rect(0, 0, 0, 0);
-
-    white-space: nowrap;
-    border: 0;
+.chat-form button:disabled {
+    opacity: 0.8;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
 }
 
 /* =========================================
-   PANTALLA ABOUT
+   8. PANTALLA ACERCA DE
 ========================================= */
 
 .about-container {
     max-width: 800px;
-
     min-height: 65vh;
-
     margin: 0 auto;
-
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-
     gap: 28px;
-
     text-align: center;
 }
 
@@ -437,52 +422,44 @@ body {
 
 .about-container p:not(.subtitle) {
     color: var(--color-gray);
-
     font-size: 1.05rem;
-
     line-height: 1.9;
 }
 
 /* =========================================
-   PIE DE PÁGINA
+   9. PIE DE PÁGINA
 ========================================= */
 
 .footer {
+    position: relative;
     padding: 25px;
-
     border-top: 1px solid var(--color-border);
-
     background: var(--color-header);
-
     color: var(--color-gray);
-
     font-size: 0.75rem;
-
     text-align: center;
-
     letter-spacing: 1px;
+    z-index: 2;
 }
 
 /* =========================================
-   ESTADOS DE CARGA Y ERROR
+   10. ACCESIBILIDAD
 ========================================= */
 
-.chat-status.loading {
-    color: var(--color-yellow);
-
-    font-style: italic;
-
-    animation: pulse 1.2s infinite;
-}
-
-.chat-status.error {
-    color: #ff5b70;
-
-    font-weight: bold;
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
 }
 
 /* =========================================
-   ANIMACIONES
+   11. ANIMACIONES GENERALES
 ========================================= */
 
 @keyframes pulse {
@@ -496,175 +473,7 @@ body {
 }
 
 /* =========================================
-   TABLETS
-========================================= */
-
-@media (max-width: 900px) {
-
-    .view {
-        padding: 35px 4%;
-    }
-
-    .chat-container {
-        max-width: 750px;
-    }
-
-}
-
-/* =========================================
-   CELULARES
-========================================= */
-
-@media (max-width: 600px) {
-
-    .header {
-        padding: 20px 15px;
-
-        gap: 15px;
-    }
-
-    .logo {
-        font-size: 1.2rem;
-        letter-spacing: 2px;
-    }
-
-    .navigation {
-        gap: 15px;
-    }
-
-    .navigation a {
-        font-size: 0.8rem;
-    }
-
-    .view {
-        padding: 25px 15px;
-    }
-
-    .hero {
-        min-height: 65vh;
-        gap: 22px;
-    }
-
-    .hero h1 {
-        font-size: clamp(2.3rem, 11vw, 3.5rem);
-    }
-
-    .subtitle {
-        font-size: 0.7rem;
-        letter-spacing: 3px;
-    }
-
-    .description {
-        font-size: 0.95rem;
-        line-height: 1.7;
-    }
-
-    .button {
-        padding: 15px 24px;
-    }
-
-    .chat-container {
-        min-height: 550px;
-        border-radius: 8px;
-    }
-
-    .chat-header {
-        padding: 20px 12px;
-    }
-
-    .chat-header h1 {
-        font-size: 1.35rem;
-    }
-
-    .messages {
-        min-height: 300px;
-        padding: 15px;
-        gap: 13px;
-    }
-
-    .message {
-        max-width: 92%;
-        padding: 13px 15px;
-        font-size: 0.9rem;
-    }
-
-    .chat-form {
-        padding: 12px;
-        gap: 8px;
-    }
-
-    .chat-form input {
-        padding: 12px;
-        font-size: 0.9rem;
-    }
-
-    .chat-form button {
-        padding: 12px 15px;
-        font-size: 0.8rem;
-    }
-
-    .about-container {
-        min-height: 65vh;
-        gap: 20px;
-    }
-
-    .about-container h1 {
-        font-size: 2.3rem;
-    }
-
-    .about-container p:not(.subtitle) {
-        font-size: 0.95rem;
-    }
-
-    .footer {
-        padding: 20px 12px;
-        font-size: 0.65rem;
-    }
-
-}
-
-/* =========================================
-   PANTALLAS MUY PEQUEÑAS
-========================================= */
-
-@media (max-width: 360px) {
-
-    .header {
-        flex-wrap: wrap;
-        justify-content: center;
-    }
-
-    .navigation {
-        gap: 15px;
-    }
-
-    .chat-form button {
-        padding: 11px;
-        font-size: 0.75rem;
-    }
-
-}
-
-/* =========================================
-   ACCESIBILIDAD
-========================================= */
-
-@media (prefers-reduced-motion: reduce) {
-
-    *,
-    *::before,
-    *::after {
-        scroll-behavior: auto !important;
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-    }
-
-}
-
-
-/* =========================================
-   15 MURCIÉLAGOS ANIMADOS DE FONDO
+   12. 15 MURCIÉLAGOS ANIMADOS DE FONDO
 ========================================= */
 
 .bat-layer {
@@ -675,19 +484,11 @@ body {
     z-index: 1;
 }
 
-.header,
-#app,
-.footer {
-    position: relative;
-    z-index: 2;
-}
-
 .bat {
     position: absolute;
     left: -12%;
     display: block;
     opacity: 0.8;
-
     animation-name: bat-fly;
     animation-timing-function: linear;
     animation-iteration-count: infinite;
@@ -741,156 +542,205 @@ body {
     }
 }
 
-/* Adaptación a celulares */
+/* =========================================
+   13. TABLETS
+========================================= */
 
-@media (max-width: 600px) {
-    .bat-1, .bat-6, .bat-11 { width: 25px; }
-    .bat-3, .bat-9, .bat-15 { width: 30px; }
-    .bat-2, .bat-5, .bat-8 { width: 17px; }
+@media (max-width: 900px) {
+    .view {
+        padding: 35px 4%;
+    }
+
+    .chat-container {
+        max-width: 750px;
+    }
 }
 
 /* =========================================
-   BOTÓN ENVIAR CON FORMA DE MURCIÉLAGO
+   14. CELULARES
 ========================================= */
 
-.chat-form button {
-    width: 75px;
-    min-width: 75px;
-    height: 48px;
-
-    padding: 5px;
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-    background: transparent;
-    border: none;
-    border-radius: 8px;
-
-    box-shadow: none;
-
-    cursor: pointer;
-
-    transition: transform 0.3s ease;
-}
-
-/* Imagen original del murciélago */
-
-.chat-form button img {
-    width: 65px;
-    height: auto;
-    display: block;
-
-    filter: drop-shadow(0 0 5px rgba(255, 212, 59, 0.7));
-}
-
-/* Efecto al pasar el mouse */
-
-.chat-form button:hover {
-    background: transparent;
-    box-shadow: none;
-    transform: scale(1.12);
-}
-
-/* Efecto al presionar */
-
-.chat-form button:active {
-    transform: scale(1.52);
-}
-
-/* Estado deshabilitado */
-
-.chat-form button:disabled {
-    opacity: 0.8;
-    cursor: not-allowed;
-    transform: none;
-    box-shadow: none;
-}
-
-/* ANIMACIÓN DE LOS ENLACES DEL MENÚ */
-
-nav a {
-    display: inline-block;
-    transition: 
-        color 0.3s ease,
-        transform 0.3s ease,
-        text-shadow 0.3s ease;
-}
-
-nav a:hover {
-    color: #ffd43b;
-    transform: translateY(-3px);
-    text-shadow: 0 0 10px rgba(255, 212, 59, 0.8);
-}
-
-/* Pequeño efecto al hacer clic */
-nav a:active {
-    transform: translateY(1px) scale(0.96);
-}
-/* MURCIÉLAGO CENTRAL DEL ENCABEZADO */
-
-.header {
-    position: relative;
-}
-
-.header-bat {
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    transform: translate(-50%, -50%);
-    width: 100px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    cursor: pointer;
-    z-index: 9;
-}
-
-.header-bat img {
-    width: 100%;
-    height: auto;
-    display: block;
-    transition: filter 0.3s ease, transform 0.3s ease;
-}
-
-/* Al pasar el mouse aparece el resplandor amarillo */
-
-.header-bat:hover img {
-    filter:
-        drop-shadow(0 0 5px #ffd43b)
-        drop-shadow(0 0 9px #ffd43b);
-    transform: scale(1.15);
-}
-
-/* AJUSTES PARA CELULARES */
 @media (max-width: 600px) {
 
+    /* Encabezado */
+
     .header {
-        padding-top: 55px;
-        flex-direction: column;
-        gap: 15px;
+    width: 100%;
+    padding: 55px 15px 20px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    gap: 15px;
+    text-align: center;
+}
+    }
+
+    .logo {
+        font-size: 18px;
+        letter-spacing: 2px;
     }
 
     .header-bat {
         top: 8px;
-        width: 35px;
-    }
-
-    .logo {
-        position: relative;
-        z-index: 6;
+        width: 50px;
     }
 
     .navigation {
-        position: relative;
-        z-index: 6;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+}
+
+    .navigation a {
+        font-size: 0.8rem;
+    }
+
+    /* Contenido */
+
+    .view {
+        padding: 25px 15px;
+    }
+
+    .hero {
+        min-height: 65vh;
+        gap: 22px;
+    }
+
+    .hero h1 {
+        font-size: clamp(2.3rem, 11vw, 3.5rem);
+    }
+
+    .subtitle {
+        font-size: 0.7rem;
+        letter-spacing: 3px;
+    }
+
+    .description {
+        font-size: 0.95rem;
+        line-height: 1.7;
+    }
+
+    .button {
+        padding: 15px 24px;
+    }
+
+    /* Chat */
+
+    .chat-container {
+        min-height: 550px;
+        border-radius: 8px;
+    }
+
+    .chat-header {
+        padding: 20px 12px;
+    }
+
+    .chat-header h1 {
+        font-size: 1.35rem;
+    }
+
+    .messages {
+        min-height: 300px;
+        padding: 15px;
+        gap: 13px;
+    }
+
+    .message {
+        max-width: 92%;
+        padding: 13px 15px;
+        font-size: 0.9rem;
+    }
+
+    .chat-form {
+        padding: 12px;
+        gap: 8px;
+    }
+
+    .chat-form input {
+        padding: 12px;
+        font-size: 0.9rem;
+    }
+
+    .chat-form button {
+        padding: 12px 15px;
+        font-size: 0.8rem;
+    }
+
+    /* Acerca de */
+
+    .about-container {
+        min-height: 65vh;
+        gap: 20px;
+    }
+
+    .about-container h1 {
+        font-size: 2.3rem;
+    }
+
+    .about-container p:not(.subtitle) {
+        font-size: 0.95rem;
+    }
+
+    /* Pie de página */
+
+    .footer {
+        padding: 20px 12px;
+        font-size: 0.65rem;
+    }
+
+    /* Murciélagos de fondo */
+
+    .bat-1, .bat-6, .bat-11 {
+        width: 25px;
+    }
+
+    .bat-3, .bat-9, .bat-15 {
+        width: 30px;
+    }
+
+    .bat-2, .bat-5, .bat-8 {
+        width: 17px;
     }
 }
 
-/* AJUSTE DEL LOGO PARA CELULARES */
-@media (max-width: 600px) {
-    .logo {
-        font-size: 68px;
+/* =========================================
+   15. PANTALLAS MUY PEQUEÑAS
+========================================= */
+
+@media (max-width: 360px) {
+
+    .header {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .navigation {
+        gap: 15px;
+    }
+
+    .chat-form button {
+        padding: 11px;
+        font-size: 0.75rem;
+    }
+}
+
+/* =========================================
+   16. MOVIMIENTO REDUCIDO
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
     }
 }
